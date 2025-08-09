@@ -1,0 +1,333 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.calculator {
+    background: #2c3e50;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 320px;
+    width: 100%;
+}
+
+.display {
+    margin-bottom: 20px;
+}
+
+#display {
+    width: 100%;
+    height: 80px;
+    background: #34495e;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 2rem;
+    text-align: right;
+    padding: 0 20px;
+    outline: none;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.btn {
+    height: 60px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.number {
+    background: #3498db;
+    color: white;
+}
+
+.number:hover {
+    background: #2980b9;
+}
+
+.operator {
+    background: #e67e22;
+    color: white;
+}
+
+.operator:hover {
+    background: #d35400;
+}
+
+.equals {
+    background: #27ae60;
+    color: white;
+    grid-row: span 2;
+}
+
+.equals:hover {
+    background: #229954;
+}
+
+.clear {
+    background: #e74c3c;
+    color: white;
+}
+
+.clear:hover {
+    background: #c0392b;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+/* YouTube Promotion Styles */
+.youtube-promotion {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeInSlide 1s ease-out;
+}
+
+.channel-info {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.channel-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 5px;
+}
+
+.subscribe-text {
+    font-size: 0.9rem;
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+.youtube-icons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.icon-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.icon-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.icon-container:hover::before {
+    left: 100%;
+}
+
+.icon-container:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.icon-container svg {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+.like-icon {
+    color: #ffffff;
+}
+
+.like-icon:hover {
+    color: #4285f4;
+}
+
+.like-icon:hover svg {
+    transform: scale(1.1);
+}
+
+.subscribe-icon {
+    color: #ffffff;
+}
+
+.subscribe-icon:hover {
+    color: #ff0000;
+}
+
+.subscribe-icon:hover svg {
+    transform: scale(1.1);
+}
+
+.icon-container span {
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+.icon-container span::after {
+    content: '🔗';
+    position: absolute;
+    top: -5px;
+    right: -15px;
+    font-size: 0.6rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.icon-container:hover span::after {
+    opacity: 1;
+}
+
+/* Background decorative elements */
+.youtube-promotion::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+    z-index: -1;
+}
+
+/* Animations */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Floating animation for icons */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.youtube-icons {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 15px;
+        max-width: 280px;
+    }
+    
+    #display {
+        height: 70px;
+        font-size: 1.8rem;
+    }
+    
+    .btn {
+        height: 50px;
+        font-size: 1rem;
+    }
+    
+    .buttons {
+        gap: 10px;
+    }
+    
+    .youtube-promotion {
+        top: 10px;
+        left: 10px;
+        padding: 15px;
+        transform: scale(0.9);
+    }
+    
+    .channel-name {
+        font-size: 1.2rem;
+    }
+    
+    .subscribe-text {
+        font-size: 0.8rem;
+    }
+    
+    .icon-container svg {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .icon-container span {
+        font-size: 0.7rem;
+    }
+}
